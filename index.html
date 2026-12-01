@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Data Refinery — Presentation</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #fcfbf8;
+      --ink: #132238;
+      --muted: #4b5d73;
+      --navy: #1e3a5f;
+      --orange: #e06d24;
+      --border: #1e3a5f;
+      --grid: rgba(30, 58, 95, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      padding: 28px 16px 64px;
+      line-height: 1.5;
+    }
+
+    .deck {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .slide {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 var(--navy);
+      padding: 32px 36px;
+      position: relative;
+    }
+
+    .slide-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge {
+      background: var(--orange);
+      color: #fff;
+      padding: 2px 8px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 76ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 18px;
+    }
+
+    .card-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .kpi-num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    pre {
+      background: var(--ink);
+      color: #f8fafc;
+      padding: 16px;
+      border: 1.5px solid var(--border);
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .alert-box {
+      border-left: 5px solid var(--orange);
+      background: #fff7f2;
+      border-top: 1px solid #e5c3ad;
+      border-right: 1px solid #e5c3ad;
+      border-bottom: 1px solid #e5c3ad;
+      padding: 14px 18px;
+      margin-top: 12px;
+    }
+
+    .bar-row {
+      margin-bottom: 8px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--orange);
+    }
+
+    .bar-fill.navy {
+      background: var(--navy);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 01 / 15</span>
+        <span class="badge">Overview</span>
+      </div>
+      <h1>E-Commerce Data Analysis: From Raw CSV to Automated Intelligence</h1>
+      <p class="subtitle">An End-to-End ETL and Analytics Architecture built with Python and MySQL.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Sources (Raw CSV)</div>
+          <p><code>TRANSACTIONS_Q1.csv</code>, <code>PRODUCTS_V2.csv</code>, <code>CUSTOMERS_EXPORT.csv</code></p>
+        </div>
+        <div class="card">
+          <div class="card-title">ETL &amp; Warehouse</div>
+          <p>Python ETL Pipeline Engine, Data Cleansing &amp; Transformation (pandas/NumPy), MySQL Database Server</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Analytics Layer</div>
+          <p>Automated script execution, interactive dashboard, real-time analytics view, automated intelligence reporting</p>
+        </div>
+      </div>
+      <div class="footer-note">Gemini Notebook</div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 02 / 15</span>
+        <span class="badge">Pipeline Stages</span>
+      </div>
+      <h2>Transforming Distributed Files into Actionable Business Insights</h2>
+      <p class="subtitle">A seamless, reproducible Jupyter Notebook workflow that automates data structuring, relational mapping, and executive reporting.</p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-title">Stage 1</div>
+          <strong>Local Datasets</strong>
+          <p>Raw Potential</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Stage 2</div>
+          <strong>Automated ETL</strong>
+          <p>The Ingestion Engine</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Stage 3</div>
+          <strong>Relational Storage</strong>
+          <p>The Data Warehouse</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Stage 4</div>
+          <strong>KPIs &amp; Visualizations</strong>
+          <p>Business Intelligence</p>
+        </div>
+      </div>
+      <div class="footer-note">Gemini Notebook</div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 03 / 15</span>
+        <span class="badge">Tech Stack</span>
+      </div>
+      <h2>The Technical Stack Powering the Analysis Engine</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Environment</div>
+          <p>Python 3 ecosystem (<code>project.ipynb</code>)</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Storage</div>
+          <p>MySQL Server (Local)</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Data Manipulation</div>
+          <p><code>pandas</code>, <code>numpy</code>, <code>pymysql</code>, <code>mysql-connector-python</code></p>
+        </div>
+        <div class="card">
+          <div class="card-title">Visualization</div>
+          <p><code>matplotlib</code>, <code>seaborn</code></p>
+        </div>
+      </div>
+      <div class="footer-note">Gemini Notebook</div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 04 / 15</span>
+        <span class="badge">Stage 1 Architecture</span>
+      </div>
+      <h2>Stage 1 Architecture: Automated Ingestion and Schema Generation</h2>
+      <p class="subtitle">The ingestion loop automatically translates flat files into optimized relational database schemas without manual DDL scripting.</p>
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">Python Engine Workflow</div>
+        <p><strong>CSV local folder</strong> &rarr; <strong>Normalize Column Names</strong> &rarr; <strong>Infer SQL Types</strong> &rarr; <strong>Create Tables</strong> &rarr; <strong>MySQL Database Insertion</strong></p>
+      </div>
+      <div class="pill-row">
+        <span class="pill">BIGINT</span>
+        <span class="pill">DOUBLE</span>
+        <span class="pill">BOOLEAN</span>
+        <span class="pill">DATETIME</span>
+        <span class="pill">TEXT</span>
+      </div>
+      <div class="footer-note">Gemini Notebook</div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 05 / 15</span>
+        <span class="badge">Data Model</span>
+      </div>
+      <h2>Mapping the E-Commerce Data Ecosystem</h2>
+      <p class="subtitle">Seven distinct functional datasets ingested and normalized into a unified relational model within the <code>pythonprojectB4</code> database.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Orders Hub</div>
+          <p>Central <code>orders</code> table connected to <code>customers</code>, <code>geolocation</code>, and <code>payments</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Fulfillment &amp; Catalog Hub</div>
+          <p>Central <code>order_items</code> table connected to <code>products</code> and <code>sellers</code>.</p>
+        </div>
+      </div>
+      <p class="subtitle" style="margin-top: 14px; margin-bottom: 0;">Note: Table name matches source CSV.</p>
+      <div class="footer-note">Gemini Notebook</div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 06 / 15</span>
+        <span class="badge">Stage 2 Architecture</span>
+      </div>
+      <h2>Stage 2 Architecture: The Value Extraction Funnel</h2>
+      <p class="subtitle">Executing targeted analytical queries directly against the relational model to generate curated visual summaries.</p>
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">SQL Funnel on MySQL Tables</div>
+        <div class="pill-row">
+          <span class="pill">JOIN</span>
+          <span class="pill">GROUP BY</span>
+          <span class="pill">YEAR()</span>
+          <span class="pill">OVER ()</span>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><strong>Executive KPIs</strong></div>
+        <div class="card"><strong>Time-Series Trends</strong></div>
+        <div class="card"><strong>Financial Distributions</strong></div>
+      </div>
+      <div class="footer-note">Gemini Notebook</div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 07 / 15</span>
+        <span class="badge">Macro Pulse</span>
+      </div>
+      <h2>Macro Pulse: High-Level Business Health Indicators</h2>
+      <p class="subtitle">Foundational metrics providing an immediate snapshot of platform adoption, purchasing behavior, and geographic spread.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Total 2017 Orders</div>
+          <div class="kpi-num">84,325</div>
+          <p>Extracted via <code>YEAR(order_purchase_timestamp) = 2017</code> from <code>orders</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Installment Orders Percentage</div>
+          <div class="kpi-num">25%</div>
+          <p>Identifies payments with <code>payment_installments &gt; 1</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Unique Customer Cities</div>
+          <div class="kpi-num">1,250</div>
+          <p>Extracted via <code>distinct customer_city</code> from <code>customers</code>.</p>
+        </div>
+      </div>
+      <div class="footer-note">Gemini Notebook</div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="slide-meta">
+        <span>Slide 08 / 15</span>
+        <span class="badge">Financial Deep Dive</span>
+      </div>
+      <h2>Financial Deep Dive: Category Revenue Distribution</h2>
+      <p class="subtitle">Moving beyond simple totals to understand the concentration of wealth and revenue distribution across the product catalog.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Top Product Categories by Revenue</div>
+          <p style="font-size: 0.85rem; margin-bottom: 10px;"><code>JOIN</code> between <code>order_items</code> and <code>products</code> aggregating <code>SUM(oi.price)</code>.</p>
+          <div class="bar-row"><div class="bar-label"><span>Category A</span><span>$75,552</span></div><div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Category B</span><span>$72,719</span></div><div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Category C</span><span>$69,660</span></div><div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Category D</span><span>$40,973</span></div><div class="bar-track"><div class="bar-fill navy" style="width: 54%;"></div></div></div>
+          <div class="bar-row"><div
